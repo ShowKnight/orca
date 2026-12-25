@@ -24,16 +24,13 @@ under `mobile/patches`.
 
 Upstream's code style stays as it is, so Orca's linters and formatter skip `src/`, `addons/` and `typings/`.
 
-## Variants
+## The Bun-only parser
 
-Three small patches in `variants/` are applied to a temporary copy during the build:
+Desktop, headless and the addons all build from the same `src/`. `variants/bun-aot.patch` is the one exception: the build
+applies it to a temporary copy to make the typed parser for the Bun AOT builds, which compile `headless/source/` through
+the `orca-source` export condition. Node loads `lib-headless/`, which never contains it.
 
-- `headless-core.patch` and `addons-core.patch` hold back core edits that `@xterm/headless` and the addons did not have
-  when xterm was still patched through npm. To ship those edits there too, delete the matching hunks.
-- `bun-aot.patch` is the typed parser for the Bun AOT builds, which compile `headless/source/` through the `orca-source`
-  export condition. Node loads `lib-headless/`, which never contains it.
-
-If an edit makes a patch fail to apply, the build stops and names it. Fix the patch by hand.
+If an edit makes the patch fail to apply, the build stops and names it. Fix the patch by hand.
 
 ## Merging upstream
 

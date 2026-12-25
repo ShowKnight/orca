@@ -193,12 +193,9 @@ async function bundleModule(stage, { source, output, tsconfig }) {
   })
 }
 
-async function buildVariant(variant, { sourceRoot, stage, usePatches, version }) {
+async function buildVariant(variant, { sourceRoot, stage, version }) {
   rmSync(stage, { recursive: true, force: true })
   copySource(sourceRoot, stage)
-  if (usePatches && variant.patch) {
-    await applyPatch(stage, join(PACKAGE_DIR, 'variants', variant.patch))
-  }
   if (variant.stampVersion) {
     stampVersion(stage, version)
   }
@@ -212,7 +209,7 @@ async function buildVariant(variant, { sourceRoot, stage, usePatches, version })
 }
 
 /** Builds every bundle; returns the directory each variant was staged in. */
-export async function buildBundles({ sourceRoot, stagingRoot, usePatches, version }) {
+export async function buildBundles({ sourceRoot, stagingRoot, version }) {
   const stages = {}
   await Promise.all(
     VARIANTS.map((variant) => {
@@ -220,7 +217,6 @@ export async function buildBundles({ sourceRoot, stagingRoot, usePatches, versio
       return buildVariant(variant, {
         sourceRoot,
         stage: stages[variant.name],
-        usePatches,
         version
       })
     })

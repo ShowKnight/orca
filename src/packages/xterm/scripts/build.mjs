@@ -73,7 +73,6 @@ async function buildInto(outputRoot, stagingRoot) {
   const stages = await buildBundles({
     sourceRoot: PACKAGE_DIR,
     stagingRoot,
-    usePatches: true,
     version
   })
   const copy = (source, file) => {

@@ -5,14 +5,10 @@ const ADDONS = [
   { name: 'webgl', entry: 'WebglAddon', aliases: ['common', 'browser', 'vs'] }
 ]
 
-/**
- * Three source trees, because the shipped bundles never agreed on `src/common`. Each `patch` holds
- * back edits the other bundles have not taken; delete it to let them share one core.
- */
+/** Staged apart because only the desktop package carries the published version number. */
 export const VARIANTS = [
   {
     name: 'desktop',
-    patch: null,
     // Upstream only stamps this package at publish time.
     stampVersion: true,
     compile: [{ target: 'es2021', emit: ['src/browser', 'src/common'] }],
@@ -28,7 +24,6 @@ export const VARIANTS = [
   },
   {
     name: 'headless',
-    patch: 'headless-core.patch',
     compile: [{ target: 'es2021', emit: ['src/headless', 'src/common'] }],
     bundles: [
       {
@@ -42,7 +37,6 @@ export const VARIANTS = [
   },
   {
     name: 'addons',
-    patch: 'addons-core.patch',
     compile: [
       {
         target: 'es2021',
