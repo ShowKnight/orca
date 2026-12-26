@@ -3,6 +3,7 @@ import {
   agentListStatusNeedsYou,
   type AgentListVerdict
 } from '../../../src/shared/agent-status/presentation/agent-list-status'
+import { BOT_HOME_NAME } from '../../../src/shared/bots/chats/bot-home-of'
 import type { RuntimeWorktreeAgentRow } from '../../../src/shared/worktree/catalog/runtime-worktree-contracts'
 import type { ConnectionState } from '../transport/connection/connection-state'
 import {
@@ -143,7 +144,12 @@ export function hostAgents(input: AgentListInput, hostId: string): HostAgents {
     const verdict = listedAgentVerdict(agent)
     const liveVerdict = live ? verdict : undefined
     const change = pending(key, entry)
-    const title = verdict?.title.trim() || agentListTitle(agent)
+    // The desktop's verdict names a bot Home bare "Home"; the bot's name tells the rows apart.
+    const verdictTitle = verdict?.title.trim()
+    const title =
+      verdictTitle && !(entry.bot && verdictTitle === BOT_HOME_NAME)
+        ? verdictTitle
+        : agentListTitle(agent)
     return {
       key,
       hostId,
